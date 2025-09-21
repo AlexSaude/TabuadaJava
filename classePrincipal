@@ -1,0 +1,38 @@
+package calculadora;
+
+import java.util.Scanner;
+import javax.swing.JOptionPane;
+
+public class Principal {
+
+	public static void main(String[] args) {
+		Scanner input = new Scanner(System.in);
+		String opcao = "";
+
+		do {
+			String msg = "1 - Multiplicação\n2 - Divisão\n3- Soma\n4 - Substração\n5 - Sair\nEscolha uma opção ";
+			opcao = JOptionPane.showInputDialog(null, msg);
+
+			switch (opcao) {
+			case "1":
+				Calculo.multiplicar();
+				break;
+			case "2":
+				Calculo.dividir();
+				break;
+			case "3":
+				Calculo.somar();
+				break;
+			case "4":
+				Calculo.subtrair();
+				break;
+			case "5":
+				JOptionPane.showMessageDialog(null, "Saindo...");
+				break;
+			default:
+				JOptionPane.showMessageDialog(null, "Opção inválida");
+			}
+		} while (!opcao.equalsIgnoreCase("5"));
+
+	}
+}
